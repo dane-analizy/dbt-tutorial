@@ -1,0 +1,29 @@
+version: 2
+
+models:
+  - name: fct_orders
+    description: "Tabela faktów zawierająca dane o zamówieniach i płatnościach."
+    columns:
+      - name: order_id
+        tests:
+          - unique
+          - not_null
+      - name: total_order_value
+        description: "Całkowita wartość zamówienia."
+        tests:
+          - dbt_utils.expression_is_true:
+              expression: ">= 0" # Testujemy, czy wartość nie jest ujemna
+
+  - name: dim_customers
+    description: "Tabela wymiarów klienta z zagregowanymi metrykami zakupowymi."
+    columns:
+      - name: customer_id
+        tests:
+          - unique
+          - not_null
+      - name: lifetime_value
+        description: "Łączna kwota wydana przez klienta."
+        tests:
+          - dbt_utils.accepted_range:
+              min_value: 0
+              inclusive: true

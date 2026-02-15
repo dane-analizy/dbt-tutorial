@@ -1,0 +1,19 @@
+ecommerce_project:
+  target: dev
+  outputs:
+    # środowisko deweloperskie
+    dev:
+      type: duckdb
+      path: "ecommerce_dev.duckdb" # ścieżka do pliku DuckDB
+      schema: main
+
+    # produkcja
+    prod:
+      type: postgres
+      host: [postgres_host_ip]
+      user: [postgres_user]
+      password: [postgres_password]
+      port:
+      dbname: [postgres_dbname]
+      schema: [postgres_schema]
+      threads: 2

@@ -1,0 +1,11 @@
+klient_id,imie,nazwisko,email,miasto,data_rejestracji,segment
+1,Anna,Kowalska,anna.kowalska@example.com,Warszawa,2023-01-15,B2C
+2,Piotr,Nowak,piotr.nowak@example.com,Kraków,2023-02-10,B2C
+3,Marta,Zielińska,marta.zielinska@example.com,Wrocław,2022-11-05,VIP
+4,Jan,Wiśniewski,jan.wisniewski@example.com,Poznań,2021-09-20,B2B
+5,Tomasz,Lewandowski,t.lewandowski@example.com,Gdańsk,2024-03-01,B2C
+6,Karolina,Wójcik,karolina.wojcik@example.com,Warszawa,2022-06-18,VIP
+7,Paweł,Kamiński,pawel.kaminski@example.com,Łódź,2023-07-22,B2C
+8,Agnieszka,Dąbrowska,agnieszka.dabrowska@example.com,Szczecin,2021-12-30,B2B
+9,Michał,Król,michal.krol@example.com,Warszawa,2024-01-05,B2C
+10,Joanna,Maj,joanna.maj@example.com,Lublin,2022-04-11,B2C

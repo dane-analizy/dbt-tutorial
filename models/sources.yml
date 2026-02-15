@@ -1,0 +1,16 @@
+version: 2
+sources:
+  - name: raw_data
+    # Jeśli target to prod, szukaj w public. Jeśli nie, szukaj w main.
+    schema: "{{ 'public' if target.name == 'prod' else 'main' }}"
+    tables:
+      - name: customers
+        description: "Tabela z danymi klientów"
+      - name: products
+        description: "Tabela z danymi produktów"
+      - name: orders
+        description: "Tabela z danymi zamówień"
+      - name: order_items
+        description: "Tabela z pozycjami zamówień"
+      - name: payments
+        description: "Tabela z danymi płatności"

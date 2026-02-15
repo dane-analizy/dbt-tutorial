@@ -1,0 +1,23 @@
+name: "ecommerce_project" # Musi być zgodne z nazwą w profiles.yml
+version: "1.0.0"
+config-version: 2
+
+# To mówi dbt, którego profilu z profiles.yml ma używać
+profile: "ecommerce_project"
+
+# Folder, w którym dbt szuka Twoich plików .sql
+model-paths: ["models"]
+seed-paths: ["data/raw"] # Tutaj dbt będzie szukać plików CSV do wczytania (dbt seed)
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:
+  - "target"
+  - "dbt_packages"
+
+# Konfiguracja materializacji (jak dane mają być zapisywane w DuckDB)
+models:
+  ecommerce_project:
+    # Modele w folderze models/ domyślnie będą tabelami
+    +materialized: table

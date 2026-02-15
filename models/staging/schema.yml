@@ -1,0 +1,121 @@
+version: 2
+
+models:
+  - name: stg_customers
+    description: "Oczyszczona tabela z danymi klientów z systemu źródłowego."
+    columns:
+      - name: customer_id
+        description: "Unikalny identyfikator klienta (Klucz Główny)."
+        tests:
+          - unique
+          - not_null
+      - name: email
+        description: "Adres e-mail klienta."
+        tests:
+          - not_null
+      - name: segment
+        description: "Segment biznesowy klienta."
+        tests:
+          - accepted_values:
+              values: ["B2C", "B2B", "VIP"]
+
+  - name: stg_products
+    description: "Oczyszczona tabela z danymi produktów z systemu źródłowego."
+    columns:
+      - name: product_id
+        description: "Unikalny identyfikator produktu (Klucz Główny)."
+        tests:
+          - unique
+          - not_null
+      - name: product_name
+        description: "Nazwa produktu."
+        tests:
+          - not_null
+      - name: category
+        description: "Kategoria produktu."
+        tests:
+          - not_null
+      - name: price
+        description: "Cena produktu."
+        tests:
+          - not_null
+      - name: is_active
+        description: "Czy produkt jest aktywny (1/0)."
+        tests:
+          - accepted_values:
+              values: [0, 1]
+
+  - name: stg_orders
+    description: "Oczyszczona tabela z danymi zamówień z systemu źródłowego."
+    columns:
+      - name: order_id
+        description: "Unikalny identyfikator zamówienia (Klucz Główny)."
+        tests:
+          - unique
+          - not_null
+      - name: customer_id
+        description: "Unikalny identyfikator klienta (Klucz Obcy do stg_customers)."
+        tests:
+          - not_null
+      - name: order_status
+        description: "Status zamówienia."
+        tests:
+          - not_null
+      - name: payment_method
+        description: "Metoda płatności."
+        tests:
+          - not_null
+      - name: order_date
+        description: "Data złożenia zamówienia."
+        tests:
+          - not_null
+
+  - name: stg_order_items
+    description: "Oczyszczona tabela z danymi pozycji zamówień z systemu źródłowego."
+    columns:
+      - name: order_item_id
+        description: "Unikalny identyfikator pozycji zamówienia (Klucz Główny)."
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Unikalny identyfikator zamówienia (Klucz Obcy do stg_orders)."
+        tests:
+          - not_null
+      - name: product_id
+        description: "Unikalny identyfikator produktu (Klucz Obcy do stg_products)."
+        tests:
+          - not_null
+      - name: quantity
+        description: "Ilość produktów w pozycji zamówienia."
+        tests:
+          - not_null
+      - name: unit_price
+        description: "Cena jednostkowa produktu w pozycji zamówienia."
+        tests:
+          - not_null
+
+  - name: stg_payments
+    description: "Oczyszczona tabela z danymi płatności z systemu źródłowego."
+    columns:
+      - name: payment_id
+        description: "Unikalny identyfikator płatności (Klucz Główny)."
+        tests:
+          - unique
+          - not_null
+      - name: order_id
+        description: "Unikalny identyfikator zamówienia (Klucz Obcy do stg_orders)."
+        tests:
+          - not_null
+      - name: amount
+        description: "Kwota płatności."
+        tests:
+          - not_null
+      - name: payment_date
+        description: "Data dokonania płatności."
+        tests:
+          - not_null
+      - name: payment_channel
+        description: "Kanał płatności."
+        tests:
+          - not_null

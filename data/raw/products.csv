@@ -1,0 +1,11 @@
+produkt_id,nazwa,kategoria,cena,aktywny
+101,Słuchawki bezprzewodowe X100,Elektronika,199.99,1
+102,Smartfon Alpha 5,Elektronika,1499.00,1
+103,Koszulka sportowa męska,Moda,79.90,1
+104,Buty do biegania RunPro,Moda,299.00,1
+105,Ekspres do kawy Barista Pro,AGD,899.00,1
+106,Czajnik elektryczny Steel,AGD,149.99,1
+107,Biurko gamingowe Nitro,Dom,699.00,1
+108,Fotel ergonomiczny ErgoPlus,Dom,549.00,1
+109,Powerbank 10000mAh,Elektronika,89.90,1
+110,Koszulka basic damska,Moda,49.90,0

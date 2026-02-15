@@ -1,0 +1,9 @@
+target/
+logs/
+dbt_packages/
+
+*.duckdb
+
+.user.yml
+package-lock.yml
+profiles.yml

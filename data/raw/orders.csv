@@ -1,0 +1,11 @@
+zamowienie_id,klient_id,data_zamowienia,status,metoda_platnosci
+1001,1,2024-01-10,WYSŁANE,karta
+1002,2,2024-01-12,NOWE,blik
+1003,3,2024-01-15,ANULOWANE,przelew
+1004,1,2024-02-01,WYSŁANE,blik
+1005,4,2024-02-05,WYSŁANE,przelew
+1006,5,2024-02-07,NOWE,karta
+1007,6,2024-02-10,WYSŁANE,karta
+1008,7,2024-02-12,WYSŁANE,pobranie
+1009,8,2024-02-15,ANULOWANE,blik
+1010,9,2024-02-18,WYSŁANE,karta
